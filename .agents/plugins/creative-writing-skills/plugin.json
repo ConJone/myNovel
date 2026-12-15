@@ -1,0 +1,17 @@
+{
+  "name": "creative-writing-skills",
+  "displayName": "Creative Writing Skills (Muse 创意写作套件)",
+  "version": "0.11.6",
+  "description": "面向原创小说、正剧与类型文学的创意写作套件：内置 muse 头脑风暴伙伴、大纲架构、人物模拟、独立审稿、知识库维护与个人文风保持。",
+  "author": {
+    "name": "Jimmy Yao",
+    "url": "https://github.com/haowjy"
+  },
+  "homepage": "https://github.com/haowjy/creative-writing-skills",
+  "repository": "https://github.com/haowjy/creative-writing-skills",
+  "suggestedPrompts": [
+    "开启 creative-writing-muse，和我一起无负担发散故事脑洞与人物弧光",
+    "用 story-planning 帮我把现有灵感整理成故事架构与分卷大纲",
+    "帮我初始化小说项目的 AGENTS.md 和 kb 知识库结构"
+  ]
+}

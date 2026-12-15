@@ -1,0 +1,17 @@
+{
+  "name": "oh-story",
+  "displayName": "Oh Story (网文创作工具箱)",
+  "version": "0.13.2",
+  "description": "中文网文全流程创作技能包：14个技能覆盖扫榜、拆文、大纲细纲、长短篇连载、伏笔追踪、去AI味与封面生成，支持本地Web工作台。",
+  "author": {
+    "name": "zenstory-ai",
+    "url": "https://github.com/zenstory-ai"
+  },
+  "homepage": "https://github.com/zenstory-ai/oh-story-claudecode",
+  "repository": "https://github.com/zenstory-ai/oh-story-claudecode",
+  "suggestedPrompts": [
+    "我想开一本新书，先帮我理清核心设定和黄金三章大纲",
+    "按流派帮我分析近期热门网文选题和卖点",
+    "帮我把这一章的初稿去AI味并做一致性审查"
+  ]
+}
