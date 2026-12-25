@@ -27,4 +27,4 @@
 
 在云端新对话里直接复制发送：
 
-> 请先阅读 `AGENTS.md`、`CLOUD_HANDOFF.md` 和 `核心设定集.md`，开启 `creative-writing-muse` 和 `story-planning`，接着帮我逐项拍板第七节的 4 个待定项，并开始细化主角人物卡与第一卷（炼气篇）大纲。
+> 请先阅读 `AGENTS.md`、`CLOUD_HANDOFF.md` 和 `核心设定集.md`，开启 `creative-writing-muse` 和 `story-planning`，一、二轮世界观与大纲审查已全量落盘闭环，接着帮我建起白川城洛氏核心活人卡及祖传镇尺外观，并开始搭第一卷（炼气篇 · 80–110 章）大纲。
