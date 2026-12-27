@@ -19,7 +19,7 @@
 
 ### 方式 2：直接上传压缩包（不想用 GitHub）
 1. 在浏览器打开 [antigravity.google.com](https://antigravity.google.com)，新建云端项目。
-2. 直接上传同级目录下已经打包好的 `newbook-cloud-ready.zip`。
+2. 直接上传同级目录下已经打包好的 `mybook-cloud-ready.zip`。
 
 ---
 
@@ -27,4 +27,4 @@
 
 在云端新对话里直接复制发送：
 
-> 请先阅读 `AGENTS.md`、`CLOUD_HANDOFF.md` 和 `核心设定集.md`，开启 `creative-writing-muse` 和 `story-planning`，一、二轮世界观与大纲审查已全量落盘闭环，接着帮我建起白川城洛氏核心活人卡及祖传镇尺外观，并开始搭第一卷（炼气篇 · 80–110 章）大纲。
+> 请先阅读 `AGENTS.md`、`CLOUD_HANDOFF.md`、`核心设定集.md` 及 `kb/` 下世界观、人物卡与语言风格档案，开启 `creative-writing-muse` 和 `story-planning`，世界观与人物设定整理已落盘，请开始讨论并搭建第一卷（炼气篇 · 14–19 岁）分幕卷纲骨架。
