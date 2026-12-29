@@ -1,0 +1,65 @@
+{
+  "collapse-filter": false,
+  "search": "-path:_templates -path:.agents",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "tag:#小说/核心",
+      "color": {
+        "a": 1,
+        "rgb": 14701138
+      }
+    },
+    {
+      "query": "path:kb/world",
+      "color": {
+        "a": 1,
+        "rgb": 4437377
+      }
+    },
+    {
+      "query": "path:kb/characters",
+      "color": {
+        "a": 1,
+        "rgb": 3908991
+      }
+    },
+    {
+      "query": "path:work/outline",
+      "color": {
+        "a": 1,
+        "rgb": 15241276
+      }
+    },
+    {
+      "query": "path:story",
+      "color": {
+        "a": 1,
+        "rgb": 15105570
+      }
+    },
+    {
+      "query": "path:kb/styles",
+      "color": {
+        "a": 1,
+        "rgb": 10841599
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.1,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.5,
+  "repelStrength": 10,
+  "linkStrength": 1,
+  "linkDistance": 250,
+  "scale": 1,
+  "close": false
+}

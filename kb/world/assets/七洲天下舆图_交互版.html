@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>七洲天下舆图 · 离线交互版</title>
+  <style>
+    :root {
+      --bg: #f6f0e4;
+      --card: #fbf7ee;
+      --border: #d6c7ab;
+      --text: #2c2216;
+      --muted: #6c5d49;
+      --accent: #9a3412;
+      --accent-fg: #fff7ed;
+      --map-bg: #122430;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "Microsoft YaHei", serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .seal {
+      width: 34px; height: 34px; border-radius: 4px;
+      background: #991b1b; color: #fef2f2;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; border: 1px solid #7f1d1d;
+    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: 2px; }
+    .brand p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    button {
+      font-family: inherit; font-size: 12px; cursor: pointer;
+      padding: 6px 10px; border-radius: 5px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      transition: all 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.active { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+    main { flex: 1; display: flex; min-height: 0; overflow: hidden; }
+    .map-pane { position: relative; flex: 1; background: var(--map-bg); overflow: hidden; min-height: 540px; }
+    #world-svg { width: 100%; height: 100%; display: block; cursor: grab; user-select: none; }
+    #world-svg:active { cursor: grabbing; }
+    aside {
+      width: 380px; max-width: 100%;
+      background: var(--card); border-left: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow-y: auto;
+    }
+    .chips-box { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+    .chips-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .inspector { padding: 16px; line-height: 1.7; font-size: 14px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; color: #fff; font-weight: 600; }
+    .inspector h2 { margin: 8px 0 12px; font-size: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .sec-title { font-size: 12px; font-weight: 700; color: var(--muted); margin: 14px 0 4px; letter-spacing: 1px; }
+    .inspector p { margin: 0; }
+    .inspector ul { margin: 4px 0 0; padding-left: 18px; }
+    .inspector li { margin-bottom: 4px; }
+    .hook-box {
+      margin-top: 14px; padding: 12px; border-radius: 6px;
+      background: var(--bg); border: 1px solid var(--border); font-size: 13px; color: var(--muted);
+    }
+    .legend {
+      position: absolute; right: 14px; bottom: 14px;
+      background: rgba(251, 247, 238, 0.94); color: #2c2216;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 10px 12px; font-size: 12px; line-height: 1.75;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.22);
+    }
+    .legend-title { font-weight: 700; border-bottom: 1px solid var(--border); margin-bottom: 5px; padding-bottom: 3px; }
+    .legend-row { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 10px; height: 10px; display: inline-block; flex-shrink: 0; }
+    .hint {
+      position: absolute; left: 14px; top: 14px;
+      background: rgba(251, 247, 238, 0.9); color: #4a3d2d;
+      border: 1px solid var(--border); border-radius: 4px;
+      padding: 5px 10px; font-size: 12px; pointer-events: none;
+    }
+    .region-poly, .poi-marker { cursor: pointer; transition: filter 0.18s ease; }
+    .region-poly:hover { filter: brightness(1.08); }
+    .region-poly.selected { stroke-width: 3; filter: brightness(1.12); }
+    .layer-hidden { opacity: 0 !important; pointer-events: none !important; }
+    .svg-label { pointer-events: none; paint-order: stroke; stroke-linejoin: round; stroke-linecap: round; }
+    @media (max-width: 960px) {
+      main { flex-direction: column; }
+      aside { width: 100%; border-left: none; border-top: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="seal">舆</div>
+      <div>
+        <h1>七洲天下舆图 · 单界板块全图</h1>
+        <p>离线交互版 · 板块多支山海大陆 · 一盟五姓三道统 · 点击洲域与地标查考详情</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button class="layer-btn active" data-layer="factions">九大势力</button>
+      <button class="layer-btn active" data-layer="rivers">山川水系</button>
+      <button class="layer-btn active" data-layer="vol1">第一卷行迹</button>
+      <button class="layer-btn active" data-layer="gray">灰区与裂隙</button>
+      <button class="layer-btn" data-layer="routes">海贸商路</button>
+      <button id="btn-zoom-in">＋</button>
+      <button id="btn-zoom-out">－</button>
+      <button id="btn-zoom-reset">全景</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="map-pane">
+      <svg id="world-svg" viewBox="0 0 1280 820" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="oceanGrad" cx="52%" cy="54%" r="65%">
+            <stop offset="0%" stop-color="#1e3a4c" />
+            <stop offset="55%" stop-color="#152c3b" />
+            <stop offset="100%" stop-color="#0d1d29" />
+          </radialGradient>
+          <radialGradient id="shelfGrad" cx="62%" cy="72%" r="36%">
+            <stop offset="0%" stop-color="#2e6b73" stop-opacity="0.72" />
+            <stop offset="65%" stop-color="#1f4d59" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#152c3b" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="yaoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#222d36" />
+            <stop offset="65%" stop-color="#2e3d47" />
+            <stop offset="100%" stop-color="#3c4d55" />
+          </linearGradient>
+          <linearGradient id="grad-changqi" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#b8a586" /><stop offset="100%" stop-color="#968162" />
+          </linearGradient>
+          <linearGradient id="grad-hengyue" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#7c9681" /><stop offset="100%" stop-color="#5d7b68" />
+          </linearGradient>
+          <linearGradient id="grad-jingming" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#69858c" /><stop offset="100%" stop-color="#4e6a73" />
+          </linearGradient>
+          <linearGradient id="grad-cangwu" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#b58d58" /><stop offset="60%" stop-color="#91734d" /><stop offset="100%" stop-color="#736647" />
+          </linearGradient>
+          <linearGradient id="grad-qingyan" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9db27e" /><stop offset="100%" stop-color="#7b9562" />
+          </linearGradient>
+          <linearGradient id="grad-yanzhu" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6b9e8f" /><stop offset="100%" stop-color="#4b8075" />
+          </linearGradient>
+          <linearGradient id="grad-chaosheng" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#87a68d" /><stop offset="100%" stop-color="#5c8478" />
+          </linearGradient>
+          <pattern id="wavePattern" width="60" height="28" patternUnits="userSpaceOnUse">
+            <path d="M0 14 Q15 6 30 14 T60 14" fill="none" stroke="#6ea5b8" stroke-opacity="0.12" stroke-width="1" />
+          </pattern>
+          <marker id="arrowGold" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#fbbf24" />
+          </marker>
+        </defs>
+
+        <g id="map-root">
+          <rect x="-400" y="-400" width="2100" height="1620" fill="url(#oceanGrad)" />
+          <rect x="-400" y="-400" width="2100" height="1620" fill="url(#wavePattern)" />
+          <path d="M680,550 C760,520 890,460 1020,445 C1110,435 1175,495 1170,580 C1165,670 1065,765 925,775 C785,785 650,740 620,665 C600,615 630,570 680,550 Z" fill="url(#shelfGrad)" />
+
+          <g class="region-poly" data-id="yaoyu">
+            <path d="M120,0 L1180,0 L1160,115 C1070,138 990,118 900,145 C800,170 675,142 560,148 C445,154 340,175 235,165 C175,158 140,135 120,95 Z" fill="url(#yaoGrad)" stroke="#5b717c" stroke-width="1.5" />
+            <text x="640" y="66" text-anchor="middle" fill="#cbd5e1" font-size="22" font-weight="700" letter-spacing="10" class="svg-label" stroke="#111827" stroke-width="3.5">荒 古 妖 域</text>
+            <text x="640" y="90" text-anchor="middle" fill="#94a3b8" font-size="12" letter-spacing="2" class="svg-label" stroke="#0f172a" stroke-width="2.5">北疆雪原莽林 · 血脉古妖强族</text>
+          </g>
+
+          <g class="region-poly" data-id="changqi">
+            <path d="M235,165 C305,172 375,164 438,156 L455,235 L425,315 L370,362 L272,378 L152,382 C180,335 152,272 178,218 C192,188 212,168 235,165 Z" fill="url(#grad-changqi)" stroke="#3d3528" stroke-width="1.8" />
+          </g>
+          <g class="region-poly" data-id="hengyue">
+            <path d="M438,156 C485,152 522,150 560,148 C638,144 715,158 788,160 L762,258 L712,332 L688,388 L595,405 L502,388 L425,315 L455,235 Z" fill="url(#grad-hengyue)" stroke="#2e3f35" stroke-width="1.8" />
+          </g>
+          <g class="region-poly" data-id="jingming">
+            <path d="M788,160 C830,160 868,154 900,145 C985,120 1075,125 1138,162 C1178,185 1188,242 1142,292 C1105,332 1045,326 998,358 L956,348 L892,318 L818,288 L762,258 Z" fill="url(#grad-jingming)" stroke="#273c42" stroke-width="1.8" />
+          </g>
+          <g class="region-poly" data-id="cangwu">
+            <path d="M152,382 L272,378 L370,362 L425,315 L502,388 L515,475 L488,552 L532,678 C482,662 435,695 362,692 C275,688 188,655 148,582 C118,528 115,442 152,382 Z" fill="url(#grad-cangwu)" stroke="#3f311d" stroke-width="1.8" />
+          </g>
+          <g class="region-poly" data-id="qingyan">
+            <path d="M762,258 L818,288 L892,318 L956,348 L998,358 C972,376 995,432 978,478 C965,508 932,528 902,545 L830,498 L758,475 L688,388 L712,332 Z" fill="url(#grad-qingyan)" stroke="#3a4c2d" stroke-width="1.8" />
+          </g>
+          <g class="region-poly" data-id="yanzhu">
+            <path d="M502,388 L595,405 L688,388 L758,475 L736,568 L732,676 C665,692 595,698 532,678 L488,552 L515,475 Z" fill="url(#grad-yanzhu)" stroke="#264741" stroke-width="1.8" />
+          </g>
+          <g class="region-poly" data-id="chaosheng">
+            <path d="M758,475 L830,498 L902,545 C878,562 862,576 848,592 C822,620 792,662 732,676 L736,568 Z" fill="url(#grad-chaosheng)" stroke="#2a4a42" stroke-width="1.8" />
+            <path d="M876,612 C892,602 914,608 912,622 C910,636 888,638 874,628 Z" fill="#6c9485" stroke="#2a4a42" stroke-width="1.4" />
+            <path d="M1052,478 C1074,462 1106,474 1110,496 C1114,518 1088,530 1064,522 C1046,516 1040,492 1052,478 Z" fill="#5d7d7a" stroke="#20383a" stroke-width="1.7" />
+            <path d="M1082,548 C1106,540 1134,556 1126,584 C1118,608 1086,616 1068,598 C1054,584 1064,556 1082,548 Z" fill="#537270" stroke="#20383a" stroke-width="1.7" />
+            <path d="M1035,626 C1058,618 1080,634 1072,656 C1064,676 1036,680 1022,664 C1012,652 1018,632 1035,626 Z" fill="#4e6b6a" stroke="#20383a" stroke-width="1.6" />
+          </g>
+          <g class="region-poly" data-id="baigongmeng">
+            <circle cx="952" cy="574" r="42" fill="none" stroke="#eab308" stroke-opacity="0.32" stroke-width="1.2" stroke-dasharray="4 4" />
+            <path d="M924,558 C942,542 974,544 986,562 C996,578 982,602 958,604 C932,606 912,588 916,570 Z" fill="#8ba88e" stroke="#d97706" stroke-width="2" />
+          </g>
+
+          <!-- Rivers & Mountains -->
+          <g id="layer-rivers">
+            <g fill="none" stroke="#e2e8f0" stroke-width="2.1" opacity="0.86">
+              <path d="M196,176 L216,144 L236,174 M230,178 L258,136 L284,176 M282,174 L308,142 L334,174 M344,170 L374,132 L404,170 M415,164 L446,128 L478,162 M482,162 L516,124 L548,160 M556,158 L586,126 L618,158 M630,162 L662,126 L694,162 M708,166 L742,132 L776,166 M795,164 L828,128 L860,162 M876,158 L912,118 L948,156 M958,152 L994,116 L1028,152 M1036,154 L1068,124 L1098,158" />
+            </g>
+            <g fill="none" stroke="#4a3820" stroke-width="1.7" opacity="0.72">
+              <path d="M188,455 L212,418 L236,455 M226,468 L256,422 L286,468 M274,445 L302,406 L330,445 M210,538 L242,492 L272,538 M268,548 L296,510 L324,548 M334,492 L362,456 L388,492 M318,610 L348,572 L378,610" />
+            </g>
+            <g fill="#2b6b7a" stroke="#7dd3fc" stroke-opacity="0.4" stroke-width="0.9" opacity="0.85">
+              <ellipse cx="592" cy="512" rx="34" ry="18" transform="rotate(-12 592 512)" />
+              <ellipse cx="648" cy="542" rx="28" ry="14" transform="rotate(8 648 542)" />
+              <ellipse cx="576" cy="572" rx="24" ry="12" transform="rotate(14 576 572)" />
+              <ellipse cx="688" cy="586" rx="22" ry="11" transform="rotate(-6 688 586)" />
+            </g>
+            <g fill="none" stroke="#67c7db" stroke-linecap="round" opacity="0.86">
+              <path d="M256,472 C226,482 192,480 156,496 C135,504 120,506 104,508" stroke-width="2.6" />
+              <path d="M312,442 C366,434 422,452 478,478 C516,496 546,506 574,510" stroke-width="2.6" />
+              <path d="M332,576 C376,568 418,554 456,542 C486,532 508,582 544,622 C594,658 672,654 744,626 C792,608 832,592 866,576" stroke-width="3.2" />
+              <path d="M565,248 C612,286 672,310 738,348 C812,388 892,402 978,426" stroke-width="3.8" />
+              <path d="M586,262 C594,322 618,378 636,435 C648,472 646,508 656,540 C698,556 768,554 832,542 C874,536 902,554 920,564" stroke-width="3.6" />
+              <path d="M352,195 C405,222 465,232 548,256" stroke-width="2.2" />
+              <path d="M778,370 C814,424 852,476 894,534" stroke-width="2.4" />
+            </g>
+          </g>
+
+          <!-- Trade Routes -->
+          <g id="layer-routes" class="layer-hidden" fill="none" stroke="#fcd34d" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.72">
+            <path d="M468,542 Q596,558 765,576 T945,572" />
+            <path d="M976,568 Q1038,546 1086,506" />
+            <path d="M982,584 Q1038,612 1088,582" />
+            <path d="M988,548 Q1074,420 1054,280" />
+            <path d="M312,248 Q454,274 585,286 T838,395" />
+          </g>
+
+          <!-- Gray Zones & Pocket Realm -->
+          <g id="layer-gray">
+            <g class="poi-marker" data-id="duzhang">
+              <ellipse cx="516" cy="482" rx="34" ry="18" fill="#581c87" fill-opacity="0.34" stroke="#c084fc" stroke-width="1.3" stroke-dasharray="4 3" />
+              <text x="516" y="486" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="600" class="svg-label" stroke="#1e1b4b" stroke-width="3">毒瘴断谷</text>
+            </g>
+            <g class="poi-marker" data-id="huangling">
+              <ellipse cx="440" cy="252" rx="32" ry="16" fill="#581c87" fill-opacity="0.32" stroke="#c084fc" stroke-width="1.3" stroke-dasharray="4 3" />
+              <text x="440" y="256" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="600" class="svg-label" stroke="#1e1b4b" stroke-width="3">荒岭裂隙</text>
+            </g>
+            <g class="poi-marker" data-id="luanjiao">
+              <ellipse cx="888" cy="726" rx="46" ry="18" fill="#581c87" fill-opacity="0.32" stroke="#c084fc" stroke-width="1.3" stroke-dasharray="4 3" />
+              <text x="888" y="730" text-anchor="middle" fill="#e9d5ff" font-size="12" font-weight="600" class="svg-label" stroke="#1e1b4b" stroke-width="3">乱礁岛链</text>
+            </g>
+            <g class="poi-marker" data-id="yidi">
+              <circle cx="122" cy="716" r="56" fill="#17132b" fill-opacity="0.78" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="5 4" />
+              <text x="122" y="707" text-anchor="middle" fill="#f3e8ff" font-size="14" font-weight="700" class="svg-label" stroke="#0f0720" stroke-width="2.5">上古封禁遗地</text>
+              <text x="122" y="726" text-anchor="middle" fill="#c4b5fd" font-size="11.5" class="svg-label">芥子空间 · 不在明面</text>
+              <text x="122" y="743" text-anchor="middle" fill="#a78bfa" font-size="11" class="svg-label">近千年结界松动</text>
+              <path d="M174,692 Q284,668 384,619" fill="none" stroke="#c084fc" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.65" />
+            </g>
+          </g>
+
+          <!-- Volume 1 Layer -->
+          <g id="layer-vol1">
+            <path d="M348,570 Q370,594 388,612" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" />
+            <path d="M350,564 C394,558 428,550 456,542" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#arrowGold)" />
+            <path d="M462,552 C432,578 392,584 352,576" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5 4" />
+            <g class="poi-marker" data-id="heisong">
+              <circle cx="300" cy="556" r="4" fill="#dc2626" stroke="#fef2f2" stroke-width="1.3" />
+              <text x="292" y="560" text-anchor="end" fill="#fecaca" font-size="11.5" class="svg-label" stroke="#450a0a" stroke-width="2.6">黑松岭</text>
+            </g>
+            <g class="poi-marker" data-id="yazhuang">
+              <circle cx="322" cy="606" r="14" fill="#000" fill-opacity="0" />
+              <path d="M313,597 l6,6 m0,-6 l-6,6 M325,609 l6,6 m0,-6 l-6,6 M317,610 l5,5 m0,-5 l-5,5" stroke="#ef4444" stroke-width="1.8" />
+              <text x="306" y="614" text-anchor="end" fill="#fecaca" font-size="11.5" class="svg-label" stroke="#450a0a" stroke-width="2.6">血祭哑桩</text>
+            </g>
+            <g class="poi-marker" data-id="baichuan">
+              <circle cx="342" cy="564" r="6.5" fill="#f59e0b" stroke="#fffbeb" stroke-width="2" />
+              <text x="342" y="547" text-anchor="middle" fill="#fef3c7" font-size="14" font-weight="700" class="svg-label" stroke="#451a03" stroke-width="3.5">白川城</text>
+              <text x="342" y="586" text-anchor="middle" fill="#fde68a" font-size="11.5" class="svg-label" stroke="#451a03" stroke-width="2.5">洛氏 · 尺墨堂</text>
+            </g>
+            <g class="poi-marker" data-id="qingjin">
+              <rect x="458" y="536" width="12" height="12" rx="2" fill="#fbbf24" stroke="#451a03" stroke-width="1.8" />
+              <text x="464" y="528" text-anchor="middle" fill="#fef3c7" font-size="13.5" font-weight="700" class="svg-label" stroke="#451a03" stroke-width="3.2">青津城</text>
+              <text x="464" y="564" text-anchor="middle" fill="#fde68a" font-size="11" class="svg-label" stroke="#451a03" stroke-width="2.5">百工盟分部 · 汇珍阁</text>
+            </g>
+            <g class="poi-marker" data-id="juntian">
+              <polygon points="408,425 416,439 400,439" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.6" />
+              <text x="408" y="418" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="700" class="svg-label" stroke="#082f49" stroke-width="3">钧天宗</text>
+              <text x="408" y="454" text-anchor="middle" fill="#bae6fd" font-size="11" class="svg-label" stroke="#082f49" stroke-width="2.5">元婴上宗 · 姜昭</text>
+            </g>
+            <g class="poi-marker" data-id="canxu">
+              <circle cx="392" cy="616" r="5" fill="#e879f9" stroke="#faf5ff" stroke-width="1.4" />
+              <text x="392" y="636" text-anchor="middle" fill="#f5d0fe" font-size="11.5" class="svg-label" stroke="#2e1065" stroke-width="2.6">城外古残墟（山名待定）</text>
+            </g>
+          </g>
+
+          <!-- Province Titles -->
+          <g class="svg-label" font-weight="700">
+            <text x="278" y="294" text-anchor="middle" fill="#fef3c7" font-size="21" letter-spacing="4" stroke="#3b2f1d" stroke-width="3.5">长碛洲</text>
+            <text x="580" y="346" text-anchor="middle" fill="#ecfdf5" font-size="22" letter-spacing="5" stroke="#1c3627" stroke-width="3.5">衡岳洲</text>
+            <text x="965" y="300" text-anchor="middle" fill="#e0f2fe" font-size="21" letter-spacing="4" stroke="#18323a" stroke-width="3.5">靖溟洲</text>
+            <text x="232" y="662" text-anchor="middle" fill="#fef3c7" font-size="22" letter-spacing="5" stroke="#3b2812" stroke-width="3.8">苍梧洲</text>
+            <text x="845" y="468" text-anchor="middle" fill="#f7fee7" font-size="22" letter-spacing="5" stroke="#243819" stroke-width="3.5">清晏洲</text>
+            <text x="615" y="650" text-anchor="middle" fill="#ccfbf1" font-size="21" letter-spacing="4" stroke="#163c36" stroke-width="3.5">烟渚洲</text>
+            <text x="815" y="638" text-anchor="middle" fill="#d1fae5" font-size="20" letter-spacing="4" stroke="#143831" stroke-width="3.5">潮生洲</text>
+            <text x="90" y="345" text-anchor="middle" fill="#7aa6b8" fill-opacity="0.65" font-size="16" letter-spacing="6" transform="rotate(-90 90 345)">无 尽 禁 海</text>
+            <text x="1216" y="420" text-anchor="middle" fill="#7aa6b8" fill-opacity="0.65" font-size="16" letter-spacing="6" transform="rotate(90 1216 420)">无 尽 禁 海</text>
+            <text x="580" y="768" text-anchor="middle" fill="#7aa6b8" fill-opacity="0.62" font-size="16" letter-spacing="8">无 尽 禁 海</text>
+            <text x="998" y="658" text-anchor="middle" fill="#7dd3fc" fill-opacity="0.72" font-size="13" letter-spacing="3" stroke="#0f2936" stroke-width="2.2">陆缘浅海</text>
+          </g>
+
+          <!-- Nine Factions -->
+          <g id="layer-factions">
+            <g class="poi-marker" data-id="kunwu">
+              <polygon points="256,470 266,482 256,494 246,482" fill="#dc2626" stroke="#fef2f2" stroke-width="1.8" />
+              <text x="256" y="463" text-anchor="middle" fill="#fee2e2" font-size="14" font-weight="700" class="svg-label" stroke="#450a0a" stroke-width="3.5">昆吾阁</text>
+              <text x="256" y="510" text-anchor="middle" fill="#fecaca" font-size="11.5" class="svg-label" stroke="#450a0a" stroke-width="2.5">三道统 · 兵戈圣地</text>
+            </g>
+            <g class="poi-marker" data-id="dunyi">
+              <polygon points="584,240 594,252 584,264 574,252" fill="#dc2626" stroke="#fef2f2" stroke-width="1.8" />
+              <text x="584" y="233" text-anchor="middle" fill="#fee2e2" font-size="14" font-weight="700" class="svg-label" stroke="#450a0a" stroke-width="3.5">遁一门</text>
+              <text x="584" y="280" text-anchor="middle" fill="#fecaca" font-size="11.5" class="svg-label" stroke="#450a0a" stroke-width="2.5">三道统 · 古正大道统</text>
+            </g>
+            <g class="poi-marker" data-id="shanhai">
+              <polygon points="1038,196 1048,208 1038,220 1028,208" fill="#dc2626" stroke="#fef2f2" stroke-width="1.8" />
+              <text x="1038" y="189" text-anchor="middle" fill="#fee2e2" font-size="14" font-weight="700" class="svg-label" stroke="#450a0a" stroke-width="3.5">山海宗</text>
+              <text x="1038" y="236" text-anchor="middle" fill="#fecaca" font-size="11.5" class="svg-label" stroke="#450a0a" stroke-width="2.5">三道统 · 契灵驭兽</text>
+            </g>
+            <g class="poi-marker" data-id="yangshi">
+              <circle cx="305" cy="228" r="7.5" fill="#2563eb" stroke="#eff6ff" stroke-width="1.8" />
+              <text x="305" y="211" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="700" class="svg-label" stroke="#172554" stroke-width="3.4">杨氏</text>
+              <text x="305" y="252" text-anchor="middle" fill="#bfdbfe" font-size="11.5" class="svg-label" stroke="#172554" stroke-width="2.5">五姓 · 边隘豪阀</text>
+            </g>
+            <g class="poi-marker" data-id="cuishi">
+              <circle cx="842" cy="392" r="7.5" fill="#2563eb" stroke="#eff6ff" stroke-width="1.8" />
+              <text x="842" y="375" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="700" class="svg-label" stroke="#172554" stroke-width="3.4">崔氏</text>
+              <text x="842" y="416" text-anchor="middle" fill="#bfdbfe" font-size="11.5" class="svg-label" stroke="#172554" stroke-width="2.5">五姓 · 礼法门阀</text>
+            </g>
+            <g class="poi-marker" data-id="sushi">
+              <circle cx="628" cy="522" r="7.5" fill="#2563eb" stroke="#eff6ff" stroke-width="1.8" />
+              <text x="628" y="505" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="700" class="svg-label" stroke="#172554" stroke-width="3.4">苏氏</text>
+              <text x="628" y="546" text-anchor="middle" fill="#bfdbfe" font-size="11.5" class="svg-label" stroke="#172554" stroke-width="2.5">五姓 · 水乡雅阀</text>
+            </g>
+            <g class="poi-marker" data-id="heshi">
+              <circle cx="806" cy="568" r="7.5" fill="#2563eb" stroke="#eff6ff" stroke-width="1.8" />
+              <text x="806" y="551" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="700" class="svg-label" stroke="#172554" stroke-width="3.4">何氏</text>
+              <text x="806" y="592" text-anchor="middle" fill="#bfdbfe" font-size="11.5" class="svg-label" stroke="#172554" stroke-width="2.5">五姓 · 海湾大商港</text>
+            </g>
+            <g class="poi-marker" data-id="lushi">
+              <circle cx="1086" cy="566" r="7.5" fill="#2563eb" stroke="#eff6ff" stroke-width="1.8" />
+              <text x="1086" y="549" text-anchor="middle" fill="#dbeafe" font-size="14" font-weight="700" class="svg-label" stroke="#172554" stroke-width="3.4">陆氏</text>
+              <text x="1086" y="590" text-anchor="middle" fill="#bfdbfe" font-size="11.5" class="svg-label" stroke="#172554" stroke-width="2.5">五姓 · 断崖列岛</text>
+            </g>
+            <g class="poi-marker" data-id="baigongmeng">
+              <polygon points="952,561 963,567 963,581 952,587 941,581 941,567" fill="#d97706" stroke="#fef3c7" stroke-width="1.8" />
+              <text x="952" y="544" text-anchor="middle" fill="#fef08a" font-size="14.5" font-weight="700" class="svg-label" stroke="#451a03" stroke-width="3.6">百工盟总坛</text>
+              <text x="952" y="616" text-anchor="middle" fill="#fde68a" font-size="11.5" class="svg-label" stroke="#451a03" stroke-width="2.6">一盟 · 跨派共治巨岛</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <div class="hint">滚轮缩放 · 拖拽平移 · 点击洲域/势力/城镇查看档案</div>
+      <div class="legend">
+        <div class="legend-title">图例</div>
+        <div class="legend-row"><span class="dot" style="background:#dc2626;transform:rotate(45deg);"></span><span>三道统（昆吾/遁一/山海）</span></div>
+        <div class="legend-row"><span class="dot" style="background:#2563eb;border-radius:50%;"></span><span>五姓门阀（崔杨何苏陆）</span></div>
+        <div class="legend-row"><span class="dot" style="background:#d97706;"></span><span>一盟（百工盟总坛）</span></div>
+        <div class="legend-row"><span class="dot" style="background:#f59e0b;border-radius:50%;"></span><span>第一卷行迹（白川⇄青津）</span></div>
+        <div class="legend-row"><span class="dot" style="background:#9333ea;border-radius:50%;"></span><span>魔道灰区 / 封禁裂隙</span></div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="chips-box">
+        <div class="chips-title">快捷定位（七洲与关键节点）</div>
+        <div id="quick-chips" class="chips"></div>
+      </div>
+      <div id="inspector-body" class="inspector"></div>
+    </aside>
+  </main>
+
+  <script>
+    const LORE = {
+      cangwu: { name: "苍梧洲", tag: "西南 · 第一卷主舞台", color: "#b45309", terrain: "西南金石高原与崇山支脉河谷。水系呈三向分流：西入无尽禁海、东北汇入烟渚大泽、东南绕经烟渚南缘汇入潮生海湾。", factions: ["昆吾阁（高原深处 · 三道统）", "钧天宗（东麓要冲 · 元婴大宗）", "白川城洛氏（开局深山河谷）", "青津城（出山汇流渡口大仙城 · 百工盟分部）"], narrative: "第一卷《尺墨出山》（14–19岁）核心舞台，顺白川水路自白川城东出至青津城立脚，再望七洲天下。", conflict: "封禁结界松动令苍梧荒野频漏外围残阵废墟，引发流窜劫修与汇珍阁暗市销赃。" },
+      changqi: { name: "长碛洲", tag: "西北 · 边隘防线", color: "#92400e", terrain: "西北雪山戈壁大隘，高寒沙碛与灵矿山脊纵横，抵御荒古妖域西段。", factions: ["杨氏（五姓铁血豪阀 · 字辈：砺锋镇宇定凌霄）"], narrative: "北疆西段边隘防线。", conflict: "与山海宗东西协防妖荒，但常因妖潮战利品、秘境灵矿与税道暗生摩擦。" },
+      hengyue: { name: "衡岳洲", tag: "中北 · 古道腹地", color: "#15803d", terrain: "中北多江交汇腹地，多脉汇聚古木灵山，东以低丘过渡带接清晏洲。", factions: ["遁一门（上古巨变前立宗的古老综合大道统）"], narrative: "天下最古老醇厚的道统腹心，居中辐射多洲。", conflict: "万载断代令古籍残缺，今世亦不知以阵补道全貌。" },
+      jingming: { name: "靖溟洲", tag: "东北 · 山海边关半岛", color: "#0e7490", terrain: "东北雪岭莽山直插怒海，北邻荒古妖域东段、东濒无尽禁海。", factions: ["山海宗（三道统 · 契灵驭兽顶级道统）"], narrative: "先辈血战守边关、以妖制妖衍化御兽绝学。", conflict: "垄断高阶妖兽精血符墨与灵兽皮源头。" },
+      qingyan: { name: "清晏洲", tag: "中东 · 沃野大原", color: "#4d7c0f", terrain: "中东大江冲积大原，沃野千里、灵田全界最盛。", factions: ["崔氏（五姓礼法门阀 · 字辈：崇廷延序，秉礼宪章）"], narrative: "万载门阀礼法腹心，联姻织网最广。", conflict: "与没落旧族洛氏构成跨越纪元的对照。" },
+      yanzhu: { name: "烟渚洲", tag: "中南 · 百湖泽国", color: "#0f766e", terrain: "两大江汇流冲积、百湖烟雨、水网密布灵药丰美。", factions: ["苏氏（五姓清流雅阀 · 字辈：衍景栖云，疏澜映霜月）"], narrative: "丹符雅艺云集，水运通达四洲。", conflict: "西邻「毒瘴断谷」魔道灰区，暗流不断。" },
+      chaosheng: { name: "潮生洲", tag: "东南 · 海湾与外缘列岛", color: "#047857", terrain: "天然深水海湾、跨海飞舟航道、陆缘浅海及最外缘板块断崖列岛。", factions: ["何氏（海湾大商港）", "陆氏（最外缘断崖列岛）", "百工盟总坛（外海江口巨岛）"], narrative: "天下漕运、海贸与百艺中枢。", conflict: "何、陆两姓与百工盟中立层围绕话事权持续博弈。" },
+      baigongmeng: { name: "百工盟总坛", tag: "一盟 · 外海江口战略巨岛", color: "#d97706", terrain: "扼守大江出海口与陆缘浅海航道枢纽的战略巨岛。", factions: ["阵、丹、器、符四脉共 6–8 席话事人跨派共治"], narrative: "凭宗师大阵、庞大人脉与产业链绑定与五姓三道统平起平坐。", conflict: "同道统/同姓不超两席、三阶以上跨派交叉盲审。" },
+      kunwu: { name: "昆吾阁", tag: "三道统 · 苍梧高原深处", color: "#dc2626", terrain: "雄踞金石高原核心峰群。", factions: ["兵戈武器修士最高圣地（含兵戈器灵根与元素武器修士）"], narrative: "钧天宗祖师出自其外门；姜昭金丹后赴此深造。", conflict: "在百工盟器脉举足轻重。" },
+      dunyi: { name: "遁一门", tag: "三道统 · 衡岳洲腹地", color: "#dc2626", terrain: "坐落衡岳洲多脉交汇灵山。", factions: ["传承逾两万载的古老综合大道统"], narrative: "顶层知大道有缺并各自寻法，但不知阵法灵根往事。", conflict: "四艺俱全但博而不独霸。" },
+      shanhai: { name: "山海宗", tag: "三道统 · 靖溟洲半岛", color: "#dc2626", terrain: "东北山海险关。", factions: ["契灵驭兽顶级道统"], narrative: "以妖制妖实战总结御兽绝学。", conflict: "握符墨兽皮源头，与杨氏竞合。" },
+      yangshi: { name: "杨氏", tag: "五姓 · 长碛洲", color: "#2563eb", terrain: "西北高寒沙碛大隘。", factions: ["字辈：「砺锋镇宇定凌霄」"], narrative: "铁血边关豪阀。", conflict: "守妖荒西段，争边关矿税。" },
+      cuishi: { name: "崔氏", tag: "五姓 · 清晏洲", color: "#2563eb", terrain: "大江冲积沃野。", factions: ["字辈：「崇廷延序，秉礼宪章」"], narrative: "礼法森严的门阀大族。", conflict: "深耕百工盟世家脉。" },
+      sushi: { name: "苏氏", tag: "五姓 · 烟渚洲", color: "#2563eb", terrain: "百湖烟雨灵药泽乡。", factions: ["字辈：「衍景栖云，疏澜映霜月」"], narrative: "清流雅阀，丹符灵草大户。", conflict: "近邻毒瘴断谷。" },
+      heshi: { name: "何氏", tag: "五姓 · 潮生海湾", color: "#2563eb", terrain: "深水海湾大商港。", factions: ["字辈：「蕴瑞广聚丰源，嘉润永享泰宁」"], narrative: "垄断跨洲商号与百工钱袋；在青津城以灵舟商旗作背景出场（汇珍阁是否挂靠何氏待拍板）。", conflict: "图谋扩大百工盟话事权。" },
+      lushi: { name: "陆氏", tag: "五姓 · 断崖列岛", color: "#2563eb", terrain: "最外缘直面禁海的断崖列岛。", factions: ["字辈：「沉沧渊，行止寂，归藏深」"], narrative: "立身支柱：深渊海眼古矿、跨禁海险路与古禁秘术。", conflict: "与何氏分东南海利，孤峭超然。" },
+      baichuan: { name: "白川城（洛氏·尺墨堂）", tag: "第一卷开局地", color: "#d97706", terrain: "苍梧深山河谷小城，直属钧天宗（城守周肃）。", factions: ["洛氏（字辈：立象开元度，承玄知守常）", "百阵斋（赵明礼/冯敬）"], narrative: "测灵得青灰老石镇尺、初见丹田死纹；第一至三幕在此止血、初遇姜昭、残墟搏命；第五幕「血守白川」回到此地，入阵眼「以身补缺」硬续二阶护城阵，战后免五年灵税，伤愈出山。", conflict: "老祖延寿与79岁松叔冲筑基、百阵斋抢单形成生死困局。" },
+      qingjin: { name: "青津城", tag: "第一卷第四幕 · 大仙城", color: "#d97706", terrain: "顺白川东出深山的汇流渡口大仙城。", factions: ["百工盟分部（试阵台）", "钧天宗驻城执事处", "汇珍阁（与何氏关系待拍板）"], narrative: "以「截流封脉」破汇珍阁二阶死脉废胚暗算，金丹大阵师惩管事、赐「一阶高级阵师」青铜腰牌，商战恩怨闭环；茶摊偶遇姜昭，听闻苍梧深山血祭邪修。", conflict: "首次直面百工盟三派生态与五姓商号触角。" },
+      juntian: { name: "钧天宗", tag: "区域元婴大宗", color: "#0284c7", terrain: "苍梧洲东麓要冲。", factions: ["承昆吾剑脉", "剑道核心真传姜昭（纯剑修，不挂职刑律堂）", "剑脉护道长辈谢长平（金丹初期）"], narrative: "白川城直属上宗，沿袭红尘问剑旧规；姜昭红尘问剑途经苍梧，与洛知闲立私人剑约。", conflict: "第五幕谢长平被邪修调虎离山，姜昭独剑守白川城外豁口。" },
+      heisong: { name: "黑松岭", tag: "第二幕 · 岑默伏诛处", color: "#dc2626", terrain: "白川城外荒野山岭。", factions: ["跌境老邪阵师岑默及三名劫修（已伏诛）"], narrative: "姜昭独闯黑松岭一剑劈碎聚煞坑杀阵、斩岑默，焦黑碎盘引出「提剑问盘」。", conflict: "岑默遗留荒山草图上的绕城记号，实为第五幕血祭哑桩点位。" },
+      yazhuang: { name: "绕城山坳 · 血祭哑桩", tag: "第五幕 · 卷末总高潮", color: "#ef4444", terrain: "白川城外深山绕城山坳，邪修近两年分批暗埋（山坳名待定）。", factions: ["苍梧深山大限邪修团伙"], narrative: "邪修引走谢长平、断讯强轰护城阵，欲激活哑桩血祭全城；周肃求援、姜昭守豁口、洛知闲「以身补缺」，撑到金丹剑光驰援。", conflict: "邪修线与汇珍阁商战线彻底解绑。" },
+      canxu: { name: "城外古残墟（山名待定）", tag: "封禁松动外围残片", color: "#a855f7", terrain: "白川城外深山新震开的上古外围残阵废墟（「苍梧断崖」因重名已废弃），仅容炼气入内。", factions: ["洛氏小队 vs 汇珍阁杀手"], narrative: "洛知闲拓下古阵卸压残纹；松叔护晚辈重伤认命。", conflict: "实为上古芥子封禁遗地漏出的外围残片。" },
+      duzhang: { name: "毒瘴断谷", tag: "魔道与灰市", color: "#9333ea", terrain: "苍梧—烟渚交界毒瘴断谷。", factions: ["黑市走私与邪修窝点"], narrative: "岑默等邪阵劫修流窜背景。", conflict: "舍界派残党潜在代理通道。" },
+      huangling: { name: "荒岭裂隙", tag: "魔道与灰市", color: "#9333ea", terrain: "长碛—衡岳交界荒岭裂隙。", factions: ["北疆走私与散修魔道"], narrative: "三不管险地，偶现古残阵。", conflict: "妖荒赃物与残阵走私频发。" },
+      luanjiao: { name: "乱礁岛链", tag: "外海魔道与灰市", color: "#9333ea", terrain: "潮生外海凶险礁链。", factions: ["海寇、黑市与隐世老魔"], narrative: "远离官面管辖，邻近外海裂隙。", conflict: "威胁海贸商路。" },
+      yaoyu: { name: "荒古妖域", tag: "北疆非人强族", color: "#475569", terrain: "北缘越过大雪山与莽林接壤。", factions: ["血脉古妖强族"], narrative: "与杨氏、山海宗长年对峙。", conflict: "同受大道滑坡掣肘，大劫真相后各有盘算。" },
+      yidi: { name: "上古封禁遗地", tag: "隐藏芥子空间", color: "#7e22ce", terrain: "不在明面大陆；藏核心战场、失控道劫与半截祖脉根眼。", factions: ["补道派守陵先驱", "舍界派残存枭雄"], narrative: "近千年结界松动偶漏外围残墟，深处唯炼虚/合体可及。", conflict: "贯穿金丹→元婴→化神→炼虚/合体全书核心暗线。" }
+    };
+
+    const QUICK = ["cangwu","baichuan","heisong","qingjin","yazhuang","juntian","changqi","hengyue","jingming","qingyan","yanzhu","chaosheng","baigongmeng","yidi"];
+    const chipsEl = document.getElementById("quick-chips");
+    QUICK.forEach(id => {
+      const b = document.createElement("button");
+      b.textContent = LORE[id].name.replace(/（.*）/, "");
+      b.dataset.id = id;
+      b.addEventListener("click", () => selectEntity(id));
+      chipsEl.appendChild(b);
+    });
+
+    function selectEntity(id) {
+      const d = LORE[id]; if (!d) return;
+      document.querySelectorAll(".selected").forEach(el => el.classList.remove("selected"));
+      document.querySelectorAll(`[data-id="${id}"]`).forEach(el => el.classList.add("selected"));
+      document.querySelectorAll("#quick-chips button").forEach(b => b.classList.toggle("active", b.dataset.id === id));
+      document.getElementById("inspector-body").innerHTML = `
+        <span class="badge" style="background:${d.color}">${d.tag}</span>
+        <h2>${d.name}</h2>
+        <div class="sec-title">地貌与格局</div><p>${d.terrain}</p>
+        <div class="sec-title">主镇势力 / 关键归属</div><ul>${d.factions.map(f => `<li>${f}</li>`).join("")}</ul>
+        <div class="sec-title">叙事定位</div><p>${d.narrative}</p>
+        <div class="hook-box"><strong style="color:${d.color}">核心博弈与剧情钩子：</strong>${d.conflict}</div>
+      `;
+    }
+
+    document.querySelectorAll("[data-id]").forEach(el => {
+      if (el.tagName === "BUTTON") return;
+      el.addEventListener("click", e => { e.stopPropagation(); selectEntity(el.dataset.id); });
+    });
+
+    document.querySelectorAll(".layer-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.classList.toggle("active");
+        const g = document.getElementById("layer-" + btn.dataset.layer);
+        if (g) g.classList.toggle("layer-hidden", !btn.classList.contains("active"));
+      });
+    });
+
+    const svg = document.getElementById("world-svg");
+    const root = document.getElementById("map-root");
+    let scale = 1, tx = 0, ty = 0, drag = false, sx = 0, sy = 0;
+    const apply = () => root.setAttribute("transform", `translate(${tx},${ty}) scale(${scale})`);
+    const zoom = f => {
+      const n = Math.min(2.8, Math.max(0.75, scale * f));
+      tx = 640 - (640 - tx) * (n / scale);
+      ty = 410 - (410 - ty) * (n / scale);
+      scale = n; apply();
+    };
+    document.getElementById("btn-zoom-in").onclick = () => zoom(1.25);
+    document.getElementById("btn-zoom-out").onclick = () => zoom(0.8);
+    document.getElementById("btn-zoom-reset").onclick = () => { scale = 1; tx = 0; ty = 0; apply(); };
+    svg.addEventListener("wheel", e => { e.preventDefault(); zoom(e.deltaY < 0 ? 1.12 : 0.89); }, { passive: false });
+    svg.addEventListener("pointerdown", e => { if (!e.target.closest(".poi-marker")) { drag = true; sx = e.clientX; sy = e.clientY; } });
+    window.addEventListener("pointermove", e => {
+      if (!drag) return;
+      const r = svg.getBoundingClientRect();
+      tx += (e.clientX - sx) * (1280 / r.width);
+      ty += (e.clientY - sy) * (820 / r.height);
+      sx = e.clientX; sy = e.clientY; apply();
+    });
+    window.addEventListener("pointerup", () => { drag = false; });
+    selectEntity("cangwu");
+  </script>
+</body>
+</html>

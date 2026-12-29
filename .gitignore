@@ -5,3 +5,6 @@ Thumbs.db
 .flow/
 __pycache__/
 node_modules/
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache

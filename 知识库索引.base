@@ -1,0 +1,162 @@
+filters:
+  and:
+    - file.ext == "md"
+    - not:
+        - file.inFolder(".agents")
+    - not:
+        - file.inFolder("_templates")
+    - not:
+        - file.basename == "知识库总览"
+    - not:
+        - file.basename == "README"
+formulas:
+  status_badge: if(status == "已确认", "✅ 已确认", if(status == "定稿", "📌 定稿", if(status == "进行中", "✍️ 进行中", if(status == "草稿", "📝 草稿", if(status == "归档", "📦 归档", "⬜ 待标记")))))
+  folder_label: if(file.folder == "", "根目录", file.folder)
+  size_kb: (file.size / 1024).round(1).toString() + " KB"
+properties:
+  file.name:
+    displayName: 文档名称
+  note.category:
+    displayName: 分类
+  note.volume:
+    displayName: 卷次范围
+  note.status:
+    displayName: 状态
+  formula.status_badge:
+    displayName: 状态标记
+  note.updated:
+    displayName: 更新日期
+  formula.folder_label:
+    displayName: 所在目录
+  formula.size_kb:
+    displayName: 大小
+  note.tags:
+    displayName: 标签
+  note.chapter:
+    displayName: 章号
+views:
+  - type: table
+    name: 全部文档总表
+    groupBy:
+      property: category
+      direction: ASC
+    order:
+      - file.name
+      - category
+      - volume
+      - formula.status_badge
+      - updated
+      - formula.folder_label
+      - formula.size_kb
+    sort:
+      - property: updated
+        direction: DESC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 权威设定与知识库
+    filters:
+      or:
+        - file.inFolder("kb")
+        - file.basename == "核心设定集"
+        - file.basename == "CLOUD_HANDOFF"
+        - category == "核心设定"
+        - category == "世界观"
+        - category == "人物档案"
+        - category == "文风规范"
+    order:
+      - file.name
+      - category
+      - volume
+      - formula.status_badge
+      - updated
+      - formula.folder_label
+    sort:
+      - property: category
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 人物档案库
+    filters:
+      or:
+        - file.inFolder("kb/characters")
+        - category == "人物档案"
+        - file.hasTag("小说/人物")
+    order:
+      - file.name
+      - volume
+      - formula.status_badge
+      - updated
+      - tags
+    sort:
+      - property: volume
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: 大纲细纲与正文进度
+    filters:
+      or:
+        - file.inFolder("work/outline")
+        - file.inFolder("work/drafts")
+        - file.inFolder("story")
+        - category == "大纲细纲"
+        - category == "正文章节"
+    order:
+      - file.name
+      - category
+      - volume
+      - chapter
+      - formula.status_badge
+      - updated
+      - formula.size_kb
+    sort:
+      - property: volume
+        direction: ASC
+      - property: chapter
+        direction: ASC
+      - property: file.name
+        direction: ASC
+  - type: kanban
+    name: 创作看板
+    groupBy:
+      property: status
+      direction: ASC
+    groupOrder:
+      - 进行中
+      - 草稿
+      - 定稿
+      - 已确认
+      - 归档
+      - 
+    order:
+      - file.name
+      - category
+      - volume
+      - updated
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: 审查脑洞与历史归档
+    filters:
+      or:
+        - file.inFolder("work/critique-reports")
+        - file.inFolder("work/brainstorm")
+        - file.inFolder("work/archive")
+        - category == "审查报告"
+        - category == "脑洞参考"
+        - category == "历史归档"
+    order:
+      - file.name
+      - category
+      - volume
+      - formula.status_badge
+      - updated
+      - formula.folder_label
+    sort:
+      - property: category
+        direction: ASC
+      - property: updated
+        direction: DESC

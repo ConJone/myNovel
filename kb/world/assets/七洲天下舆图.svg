@@ -1,0 +1,358 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <!-- Subtle Antique Silk Paper Grain -->
+    <filter id="silkGrain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0.45  0 0 0 0 0.36  0 0 0 0 0.24  0 0 0 0.055 0" in="noise" result="tinted" />
+      <feBlend mode="multiply" in="SourceGraphic" in2="tinted" />
+    </filter>
+    <filter id="landShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="4" dy="6" stdDeviation="6" flood-color="#1d2d30" flood-opacity="0.32" />
+    </filter>
+    <!-- Antique Sea Gradient (Song Dynasty Mineral Slate-Blue) -->
+    <radialGradient id="antiqueSea" cx="50%" cy="52%" r="68%">
+      <stop offset="0%" stop-color="#c6d6cf" />
+      <stop offset="52%" stop-color="#aebfbd" />
+      <stop offset="100%" stop-color="#8da4a6" />
+    </radialGradient>
+    <!-- Shallow Shelf Sea (Turquoise Celadon) -->
+    <radialGradient id="shallowShelf" cx="65%" cy="72%" r="38%">
+      <stop offset="0%" stop-color="#8ec1b8" stop-opacity="0.82" />
+      <stop offset="65%" stop-color="#a2cac2" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#aebfbd" stop-opacity="0" />
+    </radialGradient>
+    <!-- Yao Wilderness -->
+    <linearGradient id="yaoSilk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9ca7a4" />
+      <stop offset="65%" stop-color="#b5beb8" />
+      <stop offset="100%" stop-color="#ccd0c6" />
+    </linearGradient>
+    <!-- Seven Provinces Mineral Blue-Green & Ochre Gradients -->
+    <linearGradient id="p-changqi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dfd0b2" />
+      <stop offset="100%" stop-color="#c7b28e" />
+    </linearGradient>
+    <linearGradient id="p-hengyue" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b2c6ab" />
+      <stop offset="100%" stop-color="#8fad8e" />
+    </linearGradient>
+    <linearGradient id="p-jingming" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a2bab8" />
+      <stop offset="100%" stop-color="#7d9d9f" />
+    </linearGradient>
+    <linearGradient id="p-cangwu" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d7b887" />
+      <stop offset="55%" stop-color="#c4a678" />
+      <stop offset="100%" stop-color="#a89d76" />
+    </linearGradient>
+    <linearGradient id="p-qingyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cad5aa" />
+      <stop offset="100%" stop-color="#a9bd8c" />
+    </linearGradient>
+    <linearGradient id="p-yanzhu" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9ec5b5" />
+      <stop offset="100%" stop-color="#79ac9c" />
+    </linearGradient>
+    <linearGradient id="p-chaosheng" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b4ccb2" />
+      <stop offset="100%" stop-color="#8bb19c" />
+    </linearGradient>
+    <!-- Classical Chinese Sea Wave Pattern (海波纹) -->
+    <pattern id="silkWaves" width="64" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 16 Q16 6 32 16 T64 16" fill="none" stroke="#536e73" stroke-opacity="0.16" stroke-width="1" />
+      <path d="M-16 26 Q0 18 16 26 T48 26 T80 26" fill="none" stroke="#536e73" stroke-opacity="0.11" stroke-width="0.9" />
+    </pattern>
+    <!-- Arrowhead for Volume 1 Route -->
+    <marker id="vermilionArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#b91c1c" />
+    </marker>
+    <style>
+      .serif { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "KaiTi", serif; }
+      .halo { paint-order: stroke; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- Outer Silk Scroll Mat -->
+  <rect x="0" y="0" width="1440" height="900" fill="#e9dec7" />
+
+  <!-- Inner Map Canvas -->
+  <g transform="translate(40, 32)" filter="url(#silkGrain)">
+    <!-- Ocean Base -->
+    <rect x="0" y="0" width="1360" height="836" fill="url(#antiqueSea)" />
+    <rect x="0" y="0" width="1360" height="836" fill="url(#silkWaves)" />
+
+    <!-- Continental Shelf Shallow Sea (陆缘浅海) -->
+    <path d="M720,560 C800,530 940,470 1075,455 C1170,445 1235,508 1230,595 C1225,688 1120,785 975,795 C830,805 690,760 660,680 C640,630 670,582 720,560 Z"
+          fill="url(#shallowShelf)" />
+
+    <!-- Far North: 荒古妖域 -->
+    <path d="M120,0 L1245,0 L1225,118 C1130,142 1045,122 950,148 C845,174 715,146 595,152 C475,158 365,178 255,168 C190,160 148,136 120,96 Z"
+          fill="url(#yaoSilk)" stroke="#5b6967" stroke-width="1.4" />
+    <!-- Boreal Pines Texture -->
+    <g fill="none" stroke="#4f6360" stroke-width="1.2" opacity="0.52">
+      <path d="M235,52 L241,37 L247,52 M258,58 L264,42 L270,58 M410,64 L416,48 L422,64 M430,68 L436,52 L442,68 M645,56 L651,41 L657,56 M830,48 L836,33 L842,48 M1000,58 L1006,42 L1012,58 M1026,66 L1032,49 L1038,66" />
+    </g>
+
+    <!-- Continent Group with Soft Relief Shadow -->
+    <g filter="url(#landShadow)">
+      <!-- 1. 长碛洲 (NW) -->
+      <path d="M255,168 C330,175 405,166 472,158 L490,240 L458,322 L398,370 L294,386 L168,390 C198,342 168,278 196,222 C210,192 232,172 255,168 Z"
+            fill="url(#p-changqi)" stroke="#5c4b33" stroke-width="1.6" />
+      <!-- 2. 衡岳洲 (N-Central) -->
+      <path d="M472,158 C520,154 558,152 595,152 C678,148 758,162 836,164 L808,264 L756,340 L730,398 L632,415 L536,398 L458,322 L490,240 Z"
+            fill="url(#p-hengyue)" stroke="#3e5645" stroke-width="1.6" />
+      <!-- 3. 靖溟洲 (NE Peninsula) -->
+      <path d="M836,164 C880,164 918,158 950,148 C1040,122 1135,128 1202,166 C1244,190 1254,248 1206,300 C1168,340 1104,334 1054,366 L1010,356 L944,326 L868,295 L808,264 Z"
+            fill="url(#p-jingming)" stroke="#355259" stroke-width="1.6" />
+      <!-- 4. 苍梧洲 (SW Plateau) -->
+      <path d="M168,390 L294,386 L398,370 L458,322 L536,398 L550,486 L522,566 L568,694 C515,678 465,712 388,708 C298,704 206,670 164,595 C132,540 130,452 168,390 Z"
+            fill="url(#p-cangwu)" stroke="#5c4526" stroke-width="1.6" />
+      <!-- 5. 清晏洲 (Central-East Plain) -->
+      <path d="M808,264 L868,295 L944,326 L1010,356 L1054,366 C1026,386 1050,442 1032,490 C1018,520 984,542 952,558 L878,510 L802,486 L730,398 L756,340 Z"
+            fill="url(#p-qingyan)" stroke="#4c6138" stroke-width="1.6" />
+      <!-- 6. 烟渚洲 (South-Central Lakes) -->
+      <path d="M536,398 L632,415 L730,398 L802,486 L780,582 L776,692 C706,708 632,714 568,694 L522,566 L550,486 Z"
+            fill="url(#p-yanzhu)" stroke="#335e54" stroke-width="1.6" />
+      <!-- 7. 潮生洲 (SE Bay + Outer Archipelago) -->
+      <path d="M802,486 L878,510 L952,558 C928,576 912,590 896,606 C868,634 838,678 776,692 L780,582 Z"
+            fill="url(#p-chaosheng)" stroke="#365c52" stroke-width="1.6" />
+      <!-- Inner Bay Isles -->
+      <path d="M926,626 C944,616 966,622 964,636 C962,650 940,652 924,642 Z" fill="#9bc0ae" stroke="#365c52" stroke-width="1.3" />
+      <path d="M858,692 C874,684 894,692 890,704 C886,716 864,716 854,704 Z" fill="#9bc0ae" stroke="#365c52" stroke-width="1.3" />
+      <!-- Outer Tectonic Cliff Archipelago (陆氏断崖列岛) -->
+      <path d="M1110,490 C1134,474 1168,486 1172,508 C1176,532 1148,544 1122,536 C1104,530 1098,504 1110,490 Z" fill="#82a5a0" stroke="#2d4c4c" stroke-width="1.6" />
+      <path d="M1142,562 C1168,554 1196,570 1188,598 C1180,624 1146,632 1128,614 C1114,598 1124,570 1142,562 Z" fill="#779a96" stroke="#2d4c4c" stroke-width="1.6" />
+      <path d="M1092,642 C1116,634 1140,650 1132,672 C1124,694 1094,698 1078,682 C1068,670 1074,648 1092,642 Z" fill="#719390" stroke="#2d4c4c" stroke-width="1.5" />
+      <path d="M1028,706 C1046,698 1066,708 1060,722 C1054,734 1032,734 1024,722 Z" fill="#719390" stroke="#2d4c4c" stroke-width="1.3" />
+      <!-- Strategic Estuary Giant Island: 百工盟总坛 -->
+      <circle cx="1006" cy="588" r="44" fill="none" stroke="#b45309" stroke-opacity="0.32" stroke-width="1.3" stroke-dasharray="4 4" />
+      <path d="M976,572 C995,555 1030,557 1042,576 C1052,592 1038,618 1012,620 C985,622 964,604 968,584 Z"
+            fill="#b7cba8" stroke="#92400e" stroke-width="2" />
+    </g>
+
+    <!-- Classical Painted Mountain Ranges -->
+    <!-- Northern Arc Great Snow Mountain Belt -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M214,180 L236,146 L258,178 M250,182 L280,138 L308,180 M306,178 L334,144 L362,178 M372,174 L404,134 L436,174 M448,168 L480,130 L514,166 M518,166 L554,126 L588,164 M596,162 L628,128 L662,162 M674,166 L708,128 L742,166 M756,170 L792,134 L828,170 M848,168 L882,130 L916,166 M932,162 L970,120 L1008,160 M1018,156 L1056,118 L1092,156 M1100,158 L1134,126 L1166,162"
+            stroke="#5a6b6e" stroke-width="2.2" />
+      <path d="M229,157 L236,146 L244,157 M272,151 L280,138 L290,151 M395,147 L404,134 L414,147 M471,143 L480,130 L490,143 M545,140 L554,126 L564,140 M699,142 L708,128 L718,142 M960,134 L970,120 L981,134 M1047,131 L1056,118 L1066,131"
+            stroke="#f8fafc" stroke-width="2.4" />
+    </g>
+
+    <!-- Cangwu Gold-Stone Plateau Ridges -->
+    <g fill="none" stroke="#6c522d" stroke-width="1.9" stroke-linecap="round" opacity="0.8">
+      <path d="M204,466 L230,428 L256,466 M244,480 L276,432 L308,480 M294,456 L324,416 L354,456 M228,552 L262,504 L294,552 M290,562 L320,522 L350,562 M358,504 L388,466 L416,504 M342,624 L374,586 L406,624 M410,600 L438,566 L466,600" />
+      <path d="M230,428 L239,444 M276,432 L286,448 M262,504 L272,520" stroke="#f5dfa8" stroke-width="1.5" />
+    </g>
+
+    <!-- Hengyue Spirit Mountains & Low Hill Belt -->
+    <g fill="none" stroke="#365842" stroke-width="1.8" opacity="0.8">
+      <path d="M546,262 L574,220 L602,262 M590,275 L624,222 L656,275 M642,265 L672,226 L702,265 M584,336 L612,300 L640,336" />
+      <!-- Low hills between Hengyue & Qingyan -->
+      <path d="M760,296 Q778,278 796,296 M746,328 Q766,310 786,328 M742,364 Q762,346 782,364 M784,378 Q802,360 820,378" stroke="#5a734f" stroke-width="1.6" />
+    </g>
+
+    <!-- Jingming Coastal Snow Ridges -->
+    <g fill="none" stroke="#456368" stroke-width="1.8" opacity="0.78">
+      <path d="M992,218 L1018,182 L1044,218 M1048,232 L1080,188 L1110,232 M1108,246 L1136,208 L1164,246 M1072,290 L1098,258 L1124,290" />
+      <path d="M1012,193 L1018,182 L1025,193 M1073,200 L1080,188 L1088,200" stroke="#f1f5f9" stroke-width="1.8" />
+    </g>
+
+    <!-- Hundred Lakes in Yanzhu -->
+    <g fill="#6ba6a5" stroke="#3b6e6d" stroke-opacity="0.55" stroke-width="1">
+      <ellipse cx="632" cy="524" rx="36" ry="19" transform="rotate(-12 632 524)" />
+      <ellipse cx="692" cy="556" rx="30" ry="15" transform="rotate(8 692 556)" />
+      <ellipse cx="614" cy="586" rx="26" ry="13" transform="rotate(14 614 586)" />
+      <ellipse cx="684" cy="494" rx="20" ry="11" transform="rotate(-18 684 494)" />
+      <ellipse cx="732" cy="602" rx="24" ry="12" transform="rotate(-6 732 602)" />
+      <ellipse cx="576" cy="538" rx="15" ry="9" />
+      <ellipse cx="654" cy="630" rx="22" ry="10" />
+    </g>
+
+    <!-- Multi-Directional River Network -->
+    <g fill="none" stroke="#4a8a94" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+      <!-- Westward from Cangwu to Forbidden Sea -->
+      <path d="M276,484 C244,494 208,492 170,508 C148,516 130,518 112,520" stroke-width="2.8" />
+      <!-- Northeast from Cangwu into Yanzhu Lakes -->
+      <path d="M334,454 C392,446 452,464 510,490 C550,508 584,518 614,522" stroke-width="2.8" />
+      <!-- Bai Chuan (白川): Cangwu valley -> 白川城 -> 青津城 -> south of Yanzhu -> Chaosheng Bay -->
+      <path d="M342,590 C388,582 436,568 486,554 C520,544 544,596 582,638 C634,674 714,670 790,642 C840,624 882,606 916,590" stroke-width="3.5" />
+      <!-- Great East River: Hengyue -> Qingyan -> East Sea -->
+      <path d="M604,254 C654,294 716,318 784,356 C862,398 946,412 1036,436" stroke-width="4.0" />
+      <!-- Hengyue South Confluence -> Yanzhu -> Estuary -->
+      <path d="M626,268 C634,330 660,388 678,446 C690,484 688,522 698,554 C742,570 816,568 882,556 C926,550 956,568 974,578" stroke-width="3.8" />
+      <!-- Changqi Snowmelt -> Hengyue -->
+      <path d="M376,200 C432,228 496,238 584,262" stroke-width="2.3" />
+      <!-- Qingyan South Branch -> Estuary -->
+      <path d="M826,380 C864,435 904,488 946,548" stroke-width="2.5" />
+    </g>
+
+    <!-- Gray Zones (魔道与灰市盘踞地) -->
+    <g>
+      <ellipse cx="552" cy="494" rx="38" ry="18" fill="#581c87" fill-opacity="0.16" stroke="#6b21a8" stroke-width="1.3" stroke-dasharray="4 3" />
+      <text x="552" y="499" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="700" class="serif halo" stroke="#f3ede0" stroke-width="3">毒瘴断谷</text>
+
+      <ellipse cx="472" cy="258" rx="36" ry="17" fill="#581c87" fill-opacity="0.16" stroke="#6b21a8" stroke-width="1.3" stroke-dasharray="4 3" />
+      <text x="472" y="263" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="700" class="serif halo" stroke="#f3ede0" stroke-width="3">荒岭裂隙</text>
+
+      <ellipse cx="942" cy="744" rx="48" ry="19" fill="#581c87" fill-opacity="0.16" stroke="#6b21a8" stroke-width="1.3" stroke-dasharray="4 3" />
+      <text x="942" y="749" text-anchor="middle" fill="#4c1d95" font-size="13" font-weight="700" class="serif halo" stroke="#e2ece9" stroke-width="3">乱礁岛链</text>
+    </g>
+
+    <!-- Volume 1 Trajectory: 白川城 -> 苍梧断崖残墟 & 白川城 -> 青津城 -->
+    <g>
+      <path d="M370,582 Q392,606 412,626" fill="none" stroke="#9333ea" stroke-width="1.8" stroke-dasharray="4 3" />
+      <path d="M374,578 C416,570 450,562 480,552" fill="none" stroke="#b91c1c" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#vermilionArrow)" />
+      <!-- 第五幕回守白川 -->
+      <path d="M484,562 C452,588 412,596 374,590" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.85" />
+      <!-- 黑松岭 -->
+      <circle cx="322" cy="566" r="4" fill="#7f1d1d" stroke="#fef2f2" stroke-width="1.3" />
+      <text x="314" y="570" text-anchor="end" fill="#7f1d1d" font-size="12" font-weight="600" class="serif halo" stroke="#f5ebd6" stroke-width="2.8">黑松岭</text>
+      <!-- 绕城山坳血祭哑桩 -->
+      <path d="M334,612 l6,6 m0,-6 l-6,6 M348,624 l6,6 m0,-6 l-6,6 M338,628 l5,5 m0,-5 l-5,5" stroke="#b91c1c" stroke-width="1.8" />
+      <text x="328" y="626" text-anchor="end" fill="#7f1d1d" font-size="12" font-weight="600" class="serif halo" stroke="#f5ebd6" stroke-width="2.8">血祭哑桩</text>
+      <!-- 白川城 -->
+      <circle cx="366" cy="580" r="6" fill="#b91c1c" stroke="#fef3c7" stroke-width="2" />
+      <text x="366" y="563" text-anchor="middle" fill="#7f1d1d" font-size="15" font-weight="700" class="serif halo" stroke="#f7ebd2" stroke-width="3.6">白川城</text>
+      <text x="366" y="601" text-anchor="middle" fill="#7c2d12" font-size="11.5" class="serif halo" stroke="#f7ebd2" stroke-width="2.8">洛氏 · 尺墨堂</text>
+      <!-- 青津城 -->
+      <rect x="488" y="544" width="11" height="11" rx="2" fill="#b91c1c" stroke="#fef3c7" stroke-width="1.8" />
+      <text x="494" y="536" text-anchor="middle" fill="#7f1d1d" font-size="14.5" font-weight="700" class="serif halo" stroke="#f7ebd2" stroke-width="3.6">青津城</text>
+      <text x="494" y="571" text-anchor="middle" fill="#7c2d12" font-size="11.5" class="serif halo" stroke="#f7ebd2" stroke-width="2.8">百工盟分部</text>
+      <!-- 钧天宗 -->
+      <polygon points="434,436 442,450 426,450" fill="#0369a1" stroke="#f0f9ff" stroke-width="1.6" />
+      <text x="434" y="427" text-anchor="middle" fill="#0c4a6e" font-size="14" font-weight="700" class="serif halo" stroke="#f5ebd6" stroke-width="3.4">钧天宗</text>
+      <text x="434" y="466" text-anchor="middle" fill="#075985" font-size="11.5" class="serif halo" stroke="#f5ebd6" stroke-width="2.6">元婴上宗 · 姜昭</text>
+      <!-- 苍梧断崖残墟 -->
+      <circle cx="416" cy="630" r="4.5" fill="#9333ea" stroke="#faf5ff" stroke-width="1.4" />
+      <text x="416" y="650" text-anchor="middle" fill="#581c87" font-size="12" font-weight="600" class="serif halo" stroke="#f5ebd6" stroke-width="2.8">城外古残墟（山名待定）</text>
+    </g>
+
+    <!-- Province Titles (Classical Ink Calligraphy) -->
+    <g class="serif halo" font-weight="700">
+      <text x="680" y="66" text-anchor="middle" fill="#2c3a3a" font-size="25" letter-spacing="12" stroke="#dce2dc" stroke-width="4">荒 古 妖 域</text>
+      <text x="680" y="92" text-anchor="middle" fill="#465756" font-size="13" letter-spacing="3" stroke="#dce2dc" stroke-width="3">北疆雪原莽林 · 血脉古妖强族</text>
+
+      <text x="296" y="308" text-anchor="middle" fill="#3f2e17" font-size="24" letter-spacing="5" stroke="#efe3cb" stroke-width="4">长碛洲</text>
+      <text x="618" y="356" text-anchor="middle" fill="#1f3b28" font-size="25" letter-spacing="6" stroke="#dde7d8" stroke-width="4">衡岳洲</text>
+      <text x="1028" y="304" text-anchor="middle" fill="#1c3c44" font-size="24" letter-spacing="5" stroke="#d9e7e7" stroke-width="4">靖溟洲</text>
+      <text x="236" y="676" text-anchor="middle" fill="#422c12" font-size="25" letter-spacing="6" stroke="#efe2c8" stroke-width="4">苍梧洲</text>
+      <text x="896" y="480" text-anchor="middle" fill="#29401a" font-size="25" letter-spacing="6" stroke="#e4eccf" stroke-width="4">清晏洲</text>
+      <text x="654" y="666" text-anchor="middle" fill="#18433b" font-size="24" letter-spacing="5" stroke="#d5ebe4" stroke-width="4">烟渚洲</text>
+      <text x="862" y="652" text-anchor="middle" fill="#184239" font-size="23" letter-spacing="5" stroke="#d7ece2" stroke-width="4">潮生洲</text>
+    </g>
+
+    <!-- Sea Labels -->
+    <g class="serif halo">
+      <text x="88" y="370" text-anchor="middle" fill="#2c4850" fill-opacity="0.78" font-size="18" font-weight="700" letter-spacing="8" transform="rotate(-90 88 370)" stroke="#c7d6d2" stroke-width="3">无 尽 禁 海</text>
+      <text x="1294" y="430" text-anchor="middle" fill="#2c4850" fill-opacity="0.78" font-size="18" font-weight="700" letter-spacing="8" transform="rotate(90 1294 430)" stroke="#c7d6d2" stroke-width="3">无 尽 禁 海</text>
+      <text x="620" y="786" text-anchor="middle" fill="#2c4850" fill-opacity="0.78" font-size="18" font-weight="700" letter-spacing="10" stroke="#c7d6d2" stroke-width="3">无 尽 禁 海</text>
+      <text x="1054" y="676" text-anchor="middle" fill="#1d565e" font-size="14" font-weight="700" letter-spacing="4" stroke="#c8e2dc" stroke-width="3">陆缘浅海</text>
+    </g>
+
+    <!-- Nine Top Factions (一盟五姓三道统) -->
+    <g class="serif halo">
+      <!-- 昆吾阁 -->
+      <polygon points="274,478 284,490 274,502 264,490" fill="#991b1b" stroke="#fef2f2" stroke-width="1.8" />
+      <text x="274" y="469" text-anchor="middle" fill="#7f1d1d" font-size="15.5" font-weight="700" stroke="#f6ead3" stroke-width="3.6">昆吾阁</text>
+      <text x="274" y="519" text-anchor="middle" fill="#7f1d1d" font-size="12" stroke="#f6ead3" stroke-width="2.8">三道统 · 兵戈圣地</text>
+
+      <!-- 遁一门 -->
+      <polygon points="622,246 632,258 622,270 612,258" fill="#991b1b" stroke="#fef2f2" stroke-width="1.8" />
+      <text x="622" y="237" text-anchor="middle" fill="#7f1d1d" font-size="15.5" font-weight="700" stroke="#e4ede1" stroke-width="3.6">遁一门</text>
+      <text x="622" y="287" text-anchor="middle" fill="#7f1d1d" font-size="12" stroke="#e4ede1" stroke-width="2.8">三道统 · 古正大道统</text>
+
+      <!-- 山海宗 -->
+      <polygon points="1098,200 1108,212 1098,224 1088,212" fill="#991b1b" stroke="#fef2f2" stroke-width="1.8" />
+      <text x="1098" y="191" text-anchor="middle" fill="#7f1d1d" font-size="15.5" font-weight="700" stroke="#dfecec" stroke-width="3.6">山海宗</text>
+      <text x="1098" y="241" text-anchor="middle" fill="#7f1d1d" font-size="12" stroke="#dfecec" stroke-width="2.8">三道统 · 契灵驭兽</text>
+
+      <!-- 杨氏 -->
+      <circle cx="326" cy="234" r="7.5" fill="#1d4ed8" stroke="#eff6ff" stroke-width="1.8" />
+      <text x="326" y="217" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700" stroke="#f3e9d4" stroke-width="3.5">杨氏</text>
+      <text x="326" y="258" text-anchor="middle" fill="#1e3a8a" font-size="12" stroke="#f3e9d4" stroke-width="2.8">五姓 · 边隘豪阀</text>
+
+      <!-- 崔氏 -->
+      <circle cx="894" cy="402" r="7.5" fill="#1d4ed8" stroke="#eff6ff" stroke-width="1.8" />
+      <text x="894" y="385" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700" stroke="#e7efd5" stroke-width="3.5">崔氏</text>
+      <text x="894" y="426" text-anchor="middle" fill="#1e3a8a" font-size="12" stroke="#e7efd5" stroke-width="2.8">五姓 · 礼法门阀</text>
+
+      <!-- 苏氏 -->
+      <circle cx="668" cy="534" r="7.5" fill="#1d4ed8" stroke="#eff6ff" stroke-width="1.8" />
+      <text x="668" y="517" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700" stroke="#d8ede6" stroke-width="3.5">苏氏</text>
+      <text x="668" y="558" text-anchor="middle" fill="#1e3a8a" font-size="12" stroke="#d8ede6" stroke-width="2.8">五姓 · 水乡雅阀</text>
+
+      <!-- 何氏 -->
+      <circle cx="854" cy="582" r="7.5" fill="#1d4ed8" stroke="#eff6ff" stroke-width="1.8" />
+      <text x="854" y="565" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700" stroke="#ddeee4" stroke-width="3.5">何氏</text>
+      <text x="854" y="606" text-anchor="middle" fill="#1e3a8a" font-size="12" stroke="#ddeee4" stroke-width="2.8">五姓 · 海湾大商港</text>
+
+      <!-- 陆氏 -->
+      <circle cx="1148" cy="580" r="7.5" fill="#1d4ed8" stroke="#eff6ff" stroke-width="1.8" />
+      <text x="1148" y="563" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="700" stroke="#d6e5e4" stroke-width="3.5">陆氏</text>
+      <text x="1148" y="604" text-anchor="middle" fill="#1e3a8a" font-size="12" stroke="#d6e5e4" stroke-width="2.8">五姓 · 断崖列岛</text>
+
+      <!-- 百工盟总坛 -->
+      <polygon points="1006,574 1017,580 1017,594 1006,600 995,594 995,580" fill="#b45309" stroke="#fef3c7" stroke-width="1.8" />
+      <text x="1006" y="558" text-anchor="middle" fill="#78350f" font-size="15.5" font-weight="700" stroke="#f6edd8" stroke-width="3.8">百工盟总坛</text>
+      <text x="1006" y="632" text-anchor="middle" fill="#78350f" font-size="12" stroke="#e4efea" stroke-width="2.8">一盟 · 江口巨岛</text>
+    </g>
+
+    <!-- Hidden Pocket Realm Cartouche (Bottom-Left Ocean) -->
+    <g>
+      <circle cx="136" cy="730" r="62" fill="#e6deec" fill-opacity="0.72" stroke="#6b21a8" stroke-width="1.5" stroke-dasharray="5 4" />
+      <text x="136" y="720" text-anchor="middle" fill="#4c1d95" font-size="15" font-weight="700" class="serif">上古封禁遗地</text>
+      <text x="136" y="740" text-anchor="middle" fill="#581c87" font-size="11.5" class="serif">芥子空间 · 不在明面</text>
+      <text x="136" y="757" text-anchor="middle" fill="#6b21a8" font-size="11" class="serif">结界松动偶漏残墟</text>
+      <path d="M196,706 Q304,682 409,634" fill="none" stroke="#7e22ce" stroke-width="1.2" stroke-dasharray="3 5" opacity="0.65" />
+    </g>
+
+    <!-- Classical Title Cartouche & Vermilion Seal (Top-Left) -->
+    <g transform="translate(22, 22)">
+      <rect x="0" y="0" width="76" height="238" rx="4" fill="#f4ead5" fill-opacity="0.92" stroke="#7c5c36" stroke-width="1.8" />
+      <rect x="5" y="5" width="66" height="228" rx="2" fill="none" stroke="#9a7b52" stroke-width="0.9" />
+      <text x="38" y="42" text-anchor="middle" fill="#2c1e10" font-size="22" font-weight="700" class="serif">七</text>
+      <text x="38" y="72" text-anchor="middle" fill="#2c1e10" font-size="22" font-weight="700" class="serif">洲</text>
+      <text x="38" y="102" text-anchor="middle" fill="#2c1e10" font-size="22" font-weight="700" class="serif">天</text>
+      <text x="38" y="132" text-anchor="middle" fill="#2c1e10" font-size="22" font-weight="700" class="serif">下</text>
+      <text x="38" y="162" text-anchor="middle" fill="#2c1e10" font-size="22" font-weight="700" class="serif">舆</text>
+      <text x="38" y="192" text-anchor="middle" fill="#2c1e10" font-size="22" font-weight="700" class="serif">图</text>
+      <!-- Vermilion Seal Stamp -->
+      <rect x="23" y="204" width="30" height="22" rx="2" fill="#b91c1c" />
+      <text x="38" y="219" text-anchor="middle" fill="#fef2f2" font-size="11" font-weight="700" class="serif">单界</text>
+    </g>
+
+    <!-- Compass Rose (Top-Right) -->
+    <g transform="translate(1292, 82)">
+      <circle cx="0" cy="0" r="30" fill="#f4ead5" fill-opacity="0.86" stroke="#7c5c36" stroke-width="1.3" />
+      <circle cx="0" cy="0" r="24" fill="none" stroke="#9a7b52" stroke-width="0.8" />
+      <polygon points="0,-22 4,-4 0,-7 -4,-4" fill="#b91c1c" />
+      <polygon points="0,22 4,4 0,7 -4,4" fill="#5c4b33" />
+      <polygon points="22,0 4,4 7,0 4,-4" fill="#5c4b33" />
+      <polygon points="-22,0 -4,4 -7,0 -4,-4" fill="#5c4b33" />
+      <text x="0" y="-34" text-anchor="middle" fill="#7f1d1d" font-size="13" font-weight="700" class="serif">北</text>
+      <text x="0" y="45" text-anchor="middle" fill="#3f2e17" font-size="12" class="serif">南</text>
+      <text x="-40" y="4" text-anchor="middle" fill="#3f2e17" font-size="12" class="serif">西</text>
+      <text x="40" y="4" text-anchor="middle" fill="#3f2e17" font-size="12" class="serif">东</text>
+    </g>
+
+    <!-- Legend Box (Bottom-Right) -->
+    <g transform="translate(1152, 686)">
+      <rect x="0" y="0" width="186" height="130" rx="4" fill="#f4ead5" fill-opacity="0.9" stroke="#7c5c36" stroke-width="1.4" />
+      <text x="14" y="22" fill="#2c1e10" font-size="13" font-weight="700" class="serif">图例</text>
+      <line x1="12" y1="29" x2="174" y2="29" stroke="#9a7b52" stroke-width="0.8" />
+      <polygon points="20,42 26,48 20,54 14,48" fill="#991b1b" />
+      <text x="34" y="52" fill="#2c1e10" font-size="12" class="serif">三道统（昆吾/遁一/山海）</text>
+      <circle cx="20" cy="68" r="5" fill="#1d4ed8" />
+      <text x="34" y="72" fill="#2c1e10" font-size="12" class="serif">五姓（崔/杨/何/苏/陆）</text>
+      <polygon points="20,82 25,85 25,91 20,94 15,91 15,85" fill="#b45309" />
+      <text x="34" y="92" fill="#2c1e10" font-size="12" class="serif">一盟（百工盟总坛）</text>
+      <circle cx="20" cy="108" r="4.5" fill="#b91c1c" />
+      <text x="34" y="112" fill="#2c1e10" font-size="12" class="serif">第一卷行迹 / 灰区裂隙</text>
+    </g>
+
+    <!-- Double Antique Border Frame -->
+    <rect x="0" y="0" width="1360" height="836" fill="none" stroke="#5c4526" stroke-width="3" />
+    <rect x="6" y="6" width="1348" height="824" fill="none" stroke="#8c6d43" stroke-width="1" />
+  </g>
+</svg>

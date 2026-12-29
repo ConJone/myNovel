@@ -1,0 +1,12 @@
+{
+  "useMarkdownLinks": false,
+  "newLinkFormat": "shortest",
+  "alwaysUpdateLinks": true,
+  "showUnsupportedFiles": false,
+  "userIgnoreFilters": [
+    ".agents/",
+    ".git/",
+    ".story-deployed"
+  ],
+  "propertiesInDocument": "visible"
+}

@@ -1,0 +1,40 @@
+{
+	"nodes":[
+		{"id":"474a04d75b21d8ee","type":"group","x":-1160,"y":-480,"width":640,"height":1340,"color":"4","label":"一、权威中枢与世界观基石"},
+		{"id":"f4e92265d9f1e6d6","type":"group","x":1320,"y":-470,"width":580,"height":1180,"color":"6","label":"四、写手规范、审查与历史归档"},
+		{"id":"3bfb67c74cb3143e","type":"group","x":-160,"y":110,"width":1100,"height":580,"color":"2","label":"三、第一卷《尺墨出山》（14–19岁 · 96章）剧情与正文推进"},
+		{"id":"24ff28b623b27308","type":"group","x":-160,"y":-490,"width":1100,"height":540,"color":"5","label":"二、第一卷核心人物关系网（苍梧洲 · 白川城 → 青津城）"},
+		{"id":"6c60665f4ea853fc","type":"text","text":"# 阵法灵根 · 修仙小说知识库\n\n- **核心母题**：大道有缺、长生路断、以阵补道\n- **体系底座**：经典九境金丹修仙 · 单界不飞升\n- **动态入口**：[[知识库总览]] ｜ [[知识库索引.base]]","x":-1120,"y":-420,"width":560,"height":170,"color":"4"},
+		{"id":"a64990fe3d4fa75d","type":"file","file":"核心设定集.md","x":-1120,"y":-210,"width":560,"height":260,"color":"4"},
+		{"id":"380ce8b2812a42d9","type":"file","file":"kb/world/天下版图与七洲格局.md","x":-1120,"y":90,"width":560,"height":200},
+		{"id":"f1a9c2e87034b6d1","type":"file","file":"kb/world/七洲天下舆图.md","x":-1120,"y":320,"width":560,"height":170,"color":"4"},
+		{"id":"ac76c0c11facef76","type":"file","file":"kb/world/命名体系与世家字辈.md","x":-1120,"y":520,"width":560,"height":160},
+		{"id":"c3e5d114f6341fca","type":"file","file":"CLOUD_HANDOFF.md","x":-1120,"y":710,"width":560,"height":120},
+		{"id":"44f6cee104ffb59f","type":"file","file":"kb/styles/写手直读精简卡与禁词表.md","x":1360,"y":-410,"width":500,"height":220,"color":"6"},
+		{"id":"a1ac758a42e0598d","type":"file","file":"kb/styles/第一卷人物语言风格档案.md","x":1360,"y":-150,"width":500,"height":220,"color":"6"},
+		{"id":"37375c76f9059613","type":"file","file":"work/critique-reports/四轮审查.md","x":1360,"y":130,"width":500,"height":240},
+		{"id":"164bda13a2c9d376","type":"file","file":"work/archive/设定修订日志.md","x":1360,"y":430,"width":500,"height":240},
+		{"id":"28c5c5da6a1439d8","type":"file","file":"kb/characters/洛知闲.md","x":-120,"y":-430,"width":480,"height":220,"color":"5"},
+		{"id":"21acf0fa495379f0","type":"file","file":"kb/characters/白川城洛氏.md","x":-120,"y":-170,"width":480,"height":190},
+		{"id":"54e7172ecffde802","type":"file","file":"kb/characters/姜昭.md","x":420,"y":-430,"width":480,"height":220,"color":"5"},
+		{"id":"755c8811ff24be95","type":"file","file":"kb/characters/白川城外部人物.md","x":420,"y":-170,"width":480,"height":190},
+		{"id":"31c310a603c222c5","type":"file","file":"work/outline/第一卷_分幕卷纲与细纲.md","x":-120,"y":170,"width":500,"height":260,"color":"2"},
+		{"id":"13e10a38755d4a9c","type":"text","text":"## 后续文档自动入库流水线\n\n1. **第二至五幕逐章细纲** → 写入 `work/outline/`（自动归入 [[知识库索引.base#大纲细纲与正文进度]]）\n2. **黄金三章及后续正文** → 试稿放 `work/drafts/`，定稿放 `story/`（使用 `_templates/正文章节模板.md`）\n3. **第二卷（28–32岁筑基考二阶）及新人物/势力** → 分别沉淀至 `kb/characters/` 与 `kb/world/`","x":-120,"y":470,"width":1020,"height":180,"color":"3"},
+		{"id":"08c891ac1b600164","type":"file","file":"work/outline/第一卷_第一幕_逐章细纲_第1-18章.md","x":420,"y":170,"width":480,"height":260,"color":"2"}
+	],
+	"edges":[
+		{"id":"1163993d9950253b","fromNode":"a64990fe3d4fa75d","fromSide":"bottom","toNode":"380ce8b2812a42d9","toSide":"top","label":"地理与势力落盘"},
+		{"id":"9d4c2a1b6e8f3051","fromNode":"380ce8b2812a42d9","fromSide":"bottom","toNode":"f1a9c2e87034b6d1","toSide":"top","label":"可视化舆图"},
+		{"id":"69015a2dea3a7a75","fromNode":"a64990fe3d4fa75d","fromSide":"right","toNode":"28c5c5da6a1439d8","toSide":"left","color":"4","label":"阵法灵根 · 青灰老石镇尺"},
+		{"id":"42ed0d3f55d4e9df","fromNode":"a64990fe3d4fa75d","fromSide":"right","toNode":"31c310a603c222c5","toSide":"left","color":"2","label":"90%扎实修仙 + 10%伏笔"},
+		{"id":"c733758965c4a1ec","fromNode":"28c5c5da6a1439d8","fromSide":"right","toNode":"54e7172ecffde802","toSide":"left","color":"5","label":"16岁敞口惹煞初遇 · 刑律旧约 → 江渡二阶剑匣之约"},
+		{"id":"d4c3abfdeffe0c5f","fromNode":"28c5c5da6a1439d8","fromSide":"bottom","toNode":"21acf0fa495379f0","toSide":"top","label":"族长之子 · 尺墨堂止血"},
+		{"id":"b1a7a8cdfced6106","fromNode":"21acf0fa495379f0","fromSide":"right","toNode":"755c8811ff24be95","toSide":"left","label":"百阵斋商战 · 城防年检 · 汇珍阁暗线"},
+		{"id":"16df6facadbc8250","fromNode":"54e7172ecffde802","fromSide":"bottom","toNode":"755c8811ff24be95","toSide":"top","label":"斩杀岑默 · 谢长平坐镇 · 查封暗库"},
+		{"id":"160be32b248564bc","fromNode":"31c310a603c222c5","fromSide":"right","toNode":"08c891ac1b600164","toSide":"left","color":"2","label":"细化第1–18章"},
+		{"id":"73f5d48f77beaf57","fromNode":"08c891ac1b600164","fromSide":"bottom","toNode":"13e10a38755d4a9c","toSide":"top","color":"3","label":"试写黄金三章 / 推进第二幕"},
+		{"id":"e099ba8573c53c8d","fromNode":"44f6cee104ffb59f","fromSide":"left","toNode":"08c891ac1b600164","toSide":"right","color":"6","label":"正文写作硬约束"},
+		{"id":"8075ea5e8143cc24","fromNode":"a1ac758a42e0598d","fromSide":"left","toNode":"54e7172ecffde802","toSide":"right","color":"6","label":"防撞腔声纹对照"},
+		{"id":"6df721bd150b9cbd","fromNode":"37375c76f9059613","fromSide":"bottom","toNode":"164bda13a2c9d376","toSide":"top","label":"废弃设定归档"}
+	]
+}

@@ -36,8 +36,30 @@ mybook/
 ├── AGENTS.md              # 本文件（所有本地/云端 Agent 自动加载）
 ├── CLOUD_HANDOFF.md       # 跨设备/云端接力交接卡（读完即知最新进度）
 ├── 核心设定集.md           # 唯一权威设定汇总（区分已确认与待拍板）
+├── 知识库总览.md           # Obsidian 知识库总览主页（MOC + 内嵌动态 Bases 视图）
+├── 知识库索引.base         # Obsidian Bases 全库动态索引（自动收录现有与后续文档）
+├── 知识库脉络总图.canvas   # Obsidian JSON Canvas 全局设定/人物/大纲关系画布
+├── _templates/            # Obsidian 新文档模板（人物/世界观/细纲/正文）
+├── .obsidian/             # Obsidian 仓库配置（已屏蔽 .agents/ 与 .git/）
 ├── kb/                    # 已拍板的长期知识库（world/characters/timeline/canon/styles/issues）
 ├── work/                  # 进行中的脑洞、大纲草案、审稿意见（brainstorm/outline/drafts/critique-reports）
 ├── story/                 # 正式章节正文
 └── .agents/plugins/       # 随仓库同步的写作技能包（creative-writing-skills + oh-story）
 ```
+
+---
+
+## 4. Obsidian 知识库维护协定（后续文档自动入库规则）
+
+本项目根目录本身即是 **Obsidian Vault**。此后在任何会话中新增或大幅修订项目文档（包括 `kb/`、`work/`、`story/` 下的设定、人物卡、世界观、卷纲/细纲、试稿、正式正文、审查报告、脑洞归档），**所有 Agent 与协作者必须遵守以下入库规范**：
+
+1. **必须带标准 YAML Frontmatter（Obsidian Properties）**：
+   - 必填字段：`title`、`category`（取值：`核心设定` / `世界观` / `人物档案` / `文风规范` / `大纲细纲` / `正文章节` / `审查报告` / `脑洞参考` / `历史归档` / `项目交接`）、`status`（取值：`已确认` / `定稿` / `进行中` / `草稿` / `归档`）、`volume`（如 `全书` / `第一卷` / `第二卷`）、`updated`（`YYYY-MM-DD`）、`tags`（层级标签，如 `小说/人物`、`小说/大纲`、`小说/正文`、`第一卷`）、`related`（使用带双引号的 Obsidian 双链列表，如 `"- \"[[核心设定集]]\""`）。
+   - 正文章节额外补充 `chapter` 数字字段（便于 `知识库索引.base` 按章号自动排序）。
+   - 手动在 Obsidian 中新建文档时，优先套用 `_templates/` 下对应模板。
+2. **双链优先与自动聚合**：
+   - 文档内交叉引用同库笔记优先使用 Obsidian `[[文件名]]` 或 `[[文件名|显示名]]`（表格内别名管道符转义为 `[[文件名\|显示名]]`），保证图谱与反向链接不断链。
+   - `知识库索引.base` 已按目录（`kb/`、`work/`、`story/`）与 `category` 动态检索，新增文档落地对应目录即**自动进入知识库表格与看板**。
+3. **里程碑同步更新导航与画布**：
+   - 每当新增整幕细纲、新卷卷纲、核心新人物卡或重要世界观模块时，顺手在 `知识库总览.md` 的核心导航表与 `知识库脉络总图.canvas` 中补入对应节点与连线，并在修改现有文档时同步刷新其 `updated` 日期与 `status`。
+
